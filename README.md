@@ -62,7 +62,8 @@ Tidak satu pun alat di bawah ini disertakan di repo. Lisensinya dicek pada 25 De
 | [mp4-muxer](https://github.com/Vanilagy/mp4-muxer) | jalur klip | MIT; pembuatnya kini menyarankan Mediabunny |
 | [video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | kartu lengkap dan kode contoh tiap resep (disarankan) | Apache-2.0; sebagian bunyinya berlisensi lain |
 | [VoiceStudio](https://github.com/debpalash/VoiceStudio) | suara tiruan lokal (opsional) | AGPL-3.0 |
-| [OmniVoice](https://github.com/k2-fsa/OmniVoice) | model suara di VoiceStudio (opsional) | kode Apache-2.0; **bobot model CC BY-NC, nonkomersial** |
+| [OmniVoice](https://github.com/k2-fsa/OmniVoice) | model suara asal (opsional) | kode Apache-2.0; **bobot model CC BY-NC, nonkomersial** |
+| [OmniVoice-GGUF](https://huggingface.co/Serveurperso/OmniVoice-GGUF) **Q8** (`omnivoice-base-Q8_0.gguf`, sekitar 945 MB) | versi ringkas OmniVoice yang dipakai untuk kloning suara (opsional) | **CC BY-NC 4.0, nonkomersial** |
 
 Tanpa VoiceStudio, pakai rekaman suara sendiri atau buat video tanpa suara.
 
@@ -73,6 +74,7 @@ Diuji oleh pembuatnya di satu PC:
 - Intel Core i3-10105F, RAM 16 GB, AMD Radeon RX 580
 - Windows 11 Pro, Node.js 26
 - Claude Code 2.1.354, terutama dengan Claude Opus 5.6
+- Kloning suara: OmniVoice GGUF **Q8** lewat VoiceStudio, mesin `omnivoice-gguf`, 32 langkah, GPU lewat Vulkan
 
 | Yang diuji | Hasil |
 | --- | --- |
@@ -89,7 +91,7 @@ Terima kasih terbesar untuk **[Wei Yihao](https://github.com/Vincentwei1021)**, 
 
 Sebagian kartu itu juga terinspirasi [anime.js](https://github.com/juliangarnier/anime), [remotion-bits](https://github.com/av/remotion-bits), dan karya beberapa perancang gerak. Daftar lengkapnya ada di [catatan sumber video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/ATTRIBUTION.md).
 
-Terima kasih juga kepada para pembuat Remotion, React, three.js, mp4-muxer, FFmpeg, VoiceStudio, dan OmniVoice.
+Terima kasih juga kepada para pembuat Remotion, React, three.js, mp4-muxer, FFmpeg, VoiceStudio, OmniVoice, dan OmniVoice-GGUF.
 
 Proyek ini tidak berafiliasi dengan proyek-proyek tersebut.
 

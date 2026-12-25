@@ -38,4 +38,6 @@ Buat daftar adegan yang perlu didengar beserta alasannya, jangan hanya "semua se
 
 Contohnya memakai VoiceStudio bila terpasang: `http://127.0.0.1:3900/health`. Mode latarnya menutup diri setelah sekitar 10 menit menganggur, jadi cek dulu sebelum tiap antrean. Jangan menghentikannya. Tanpa kartu grafis, satu adegan 10-20 detik butuh sekitar 1-4 menit.
 
+Model yang pernah diuji: [OmniVoice-GGUF](https://huggingface.co/Serveurperso/OmniVoice-GGUF) Q8 (`omnivoice-base-Q8_0.gguf`), mesin `omnivoice-gguf`, 32 langkah.
+
 Bobot model OmniVoice berlisensi nonkomersial (CC BY-NC). Untuk promosi usaha atau video yang dimonetisasi, katakan dan cari model lain. Beri label "suara sintetis (AI)" di video.
