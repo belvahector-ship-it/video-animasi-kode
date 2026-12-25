@@ -1,0 +1,14 @@
+{
+  "name": "video-animasi-kode",
+  "owner": {
+    "name": "belvahector-ship-it"
+  },
+  "plugins": [
+    {
+      "name": "video-animasi-kode",
+      "source": "./",
+      "description": "Alur kerja Claude Code untuk membuat video animasi dan video presentasi dari kode."
+    }
+  ],
+  "description": "Alur kerja Claude Code untuk membuat video dari kode, oleh belvahector-ship-it."
+}

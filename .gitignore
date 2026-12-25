@@ -1,0 +1,11 @@
+node_modules/
+out/
+hasil/
+suara/
+*.wav
+*.mp3
+*.m4a
+*.mp4
+*.mov
+*.pptx
+.env*

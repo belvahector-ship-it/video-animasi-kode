@@ -1,0 +1,10 @@
+{
+  "api": "http://127.0.0.1:3900",
+  "rekaman": "contoh/suara.wav",
+  "teksRekaman": "Isi persis dari yang diucapkan di rekaman contoh.",
+  "bahasa": "Indonesian",
+  "kodeBahasa": "id",
+  "mesin": "omnivoice-gguf",
+  "langkah": 32,
+  "benih": [7, 11, 21]
+}

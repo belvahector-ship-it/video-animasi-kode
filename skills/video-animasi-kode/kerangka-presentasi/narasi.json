@@ -1,0 +1,5 @@
+[
+  { "id": "1", "judul": "Pembuka", "teks": "Teh yang enak dimulai dari air. Ada tiga hal yang perlu dijaga." },
+  { "id": "2", "judul": "Tiga hal", "babak": "A", "teks": "Pertama, suhu air. Kedua, takaran daun. Ketiga, lama menyeduh." },
+  { "id": "3", "judul": "Penutup", "babak": "B", "teks": "Jaga ketiganya, lalu cicipi." }
+]

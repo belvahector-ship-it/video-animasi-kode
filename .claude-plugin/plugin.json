@@ -1,0 +1,8 @@
+{
+  "name": "video-animasi-kode",
+  "description": "Bikin video animasi dari kode sampai jadi MP4: klip pendek (three.js + kanvas 2D) dan video presentasi dari slide atau PPT (Remotion), opsional voiceover. Pakai saat diminta video penjelasan, video presentasi, konten pendek, klip iseng, animasi 3D, atau ubah slide, topik, atau naskah jadi video.",
+  "version": "1.2.1",
+  "author": { "name": "belvahector-ship-it" },
+  "repository": "https://github.com/belvahector-ship-it/video-animasi-kode",
+  "license": "Apache-2.0"
+}
