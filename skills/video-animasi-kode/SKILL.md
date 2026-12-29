@@ -16,6 +16,8 @@ Prinsip utama: **tiap frame adalah fungsi dari waktu**. Diberi detik ke-T, gamba
 | Slide, PPT, proposal, atau naskah presentasi menjadi video; mendatar; beberapa menit; narasi panjang | **Presentasi**: baca [references/presentasi.md](references/presentasi.md) dan pakai `kerangka-presentasi/` (Remotion). Bagian Alur dan Kerangka proyek di bawah tidak dipakai. |
 | Klip pendek, video tegak, benda 3D, partikel, animasi iseng | **Klip**: teruskan ke Alur di bawah |
 
+Kalau pengguna minta tampilannya dipercantik, dipoles, atau "dibuat seperti video ini", baca [references/kosmetik.md](references/kosmetik.md). Di jalur klip, ambil prinsip dan angkanya saja.
+
 Kalau memakai suara tiruan, di jalur mana pun, baca juga [references/suara-tiruan.md](references/suara-tiruan.md) sebelum membuat contoh pertama.
 
 ## Alur
@@ -40,7 +42,9 @@ Buat tabel: nomor, durasi, yang terlihat, yang bergerak, teks layar, narasi.
 - Narasi sekitar 2 kata per detik.
 - Fakta dan angka harus punya sumber. Kalau tidak yakin, cari dulu atau buang.
 
-**STOP: minta persetujuan papan adegan.**
+**STOP: minta persetujuan rancangan: tema, alur, dan papan adegan.**
+
+Setelah disetujui, buat dulu **draf** seluruh video dengan bentuk sederhana, lalu baru aset rinci dan polesan. Aturannya di bagian "Draf dulu, poles kemudian" pada [references/kosmetik.md](references/kosmetik.md). **STOP: minta tanggapan alur dan isi dari drafnya.**
 
 ### 3. Aset
 
@@ -166,20 +170,22 @@ try {
   if (q.has('waktu')) (await (await fetch('/hasil/' + q.get('waktu'))).json()).forEach((d, i) => ADEGAN[i].lama = d);
   const awal = []; let total = 0; for (const a of ADEGAN) { awal.push(total); total += a.lama; }
   const c = new OffscreenCanvas(LEBAR, TINGGI), x = c.getContext('2d'), gambar = await siap();
+  // draf: dua pertiga ukuran, 6 bingkai per detik
+  const K = q.has('draf') ? 1.5 : 1, L2 = 2 * Math.round(LEBAR / K / 2), T2 = 2 * Math.round(TINGGI / K / 2), F2 = K > 1 ? FPS / 5 : FPS, keluar = K > 1 ? new OffscreenCanvas(L2, T2) : c, y = K > 1 && keluar.getContext('2d');
   const lukis = T => { let i = ADEGAN.length - 1; while (i && T < awal[i] - 1e-6) i--; x.save(); x.clearRect(0, 0, LEBAR, TINGGI); gambar(x, i, T - awal[i], T); x.restore(); };
   if (q.has('foto')) for (const T of q.get('foto').split(',').map(Number)) { lukis(T); await kirim(`foto_${T.toFixed(1)}.png`, await c.convertToBlob()); }
   if (q.has('video')) {
-    const dasar = { width: LEBAR, height: TINGGI, bitrate: 8e6, framerate: FPS }; let cfg, codec;
+    const dasar = { width: L2, height: T2, bitrate: K > 1 ? 2e6 : 8e6, framerate: F2 }; let cfg, codec;
     for (const [cd, nm, extra] of [['avc1.640033', 'avc', { avc: { format: 'avc' } }], ['avc1.42e033', 'avc', { avc: { format: 'avc' } }], ['vp09.00.41.08', 'vp9', {}]]) {
       const z = { ...dasar, ...extra, codec: cd }; if ((await VideoEncoder.isConfigSupported(z)).supported) { cfg = z; codec = nm; break; } }
     if (!cfg) throw new Error('tidak ada encoder yang didukung');
     await log('encoder ' + cfg.codec);
-    const target = new ArrayBufferTarget(), M = new Muxer({ target, video: { codec, width: LEBAR, height: TINGGI, frameRate: FPS }, fastStart: 'in-memory' }); let galat;
+    const target = new ArrayBufferTarget(), M = new Muxer({ target, video: { codec, width: L2, height: T2, frameRate: F2 }, fastStart: 'in-memory' }); let galat;
     const E = new VideoEncoder({ output: (b, m) => M.addVideoChunk(b, m), error: e => { galat = e; } }); E.configure(cfg);
-    const N = Math.round(total * FPS);
+    const N = Math.round(total * F2);
     for (let n = 0; n < N; n++) {
-      lukis(n / FPS); const v = new VideoFrame(c, { timestamp: n / FPS * 1e6, duration: 1e6 / FPS });
-      E.encode(v, { keyFrame: n % (2 * FPS) === 0 }); v.close();
+      lukis(n / F2); if (y) y.drawImage(c, 0, 0, L2, T2); const v = new VideoFrame(keluar, { timestamp: n / F2 * 1e6, duration: 1e6 / F2 });
+      E.encode(v, { keyFrame: n % (2 * F2) === 0 }); v.close();
       while (E.encodeQueueSize > 8) await new Promise(r => setTimeout(r, 1));
       if (galat) throw galat; if (n % 300 === 0) await log(`frame ${n}/${N}`);
     }
@@ -195,6 +201,7 @@ try {
 1. Jalankan `node server.mjs` di latar belakang.
 2. Kosongkan `hasil/log.txt`, lalu buka alamatnya di Chrome tanpa jendela: `chrome --headless=new --user-data-dir=FOLDER_SEMENTARA "ALAMAT"`
    - foto cek: `http://127.0.0.1:8765/render.html?foto=0.5,1.5,4`
+   - draf ringan (dua pertiga ukuran, 6 bingkai per detik): `.../render.html?video=draf_1&draf`
    - video dengan durasi dari `film.js`: `.../render.html?video=video_bisu`
    - video mengikuti suara: `.../render.html?waktu=waktu.json&video=video_bisu`
 3. Pantau `hasil/log.txt` sampai muncul `SELESAI` atau `GALAT`. Setelah itu tutup hanya Chrome dan server yang kamu nyalakan sendiri.

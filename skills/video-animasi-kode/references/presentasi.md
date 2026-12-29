@@ -4,13 +4,14 @@ Untuk video mendatar 1920x1080 beberapa menit yang mengikuti slide dan narasi. K
 
 ## Urutan kerja
 
-Suara menentukan waktu, jadi suara dibuat sebelum adegan. Tiga titik STOP mencegah salah arah yang mahal.
+Rancangan dulu, lalu draf ringan, baru suara dan polesan. Tiap STOP mencegah salah arah yang mahal.
 
 1. **Baca semua sumber:** isi slide, catatan pembicara, dan dokumen asal angkanya. Catat warna dan huruf slide untuk `src/tema.ts`.
-2. **Tulis naskah dan papan adegan.** Padatkan, jangan membaca slide apa adanya. Suara tiruan berbahasa Indonesia berjalan sekitar 100-130 kata per menit, jadi 850 kata menjadi 8-9 menit. **STOP: minta persetujuan papan adegan dan durasinya.**
-3. **Contoh suara:** baca [suara-tiruan.md](suara-tiruan.md). **STOP: pengguna memilih dengan telinganya.** Baru buat semua adegan.
-4. **Tiga adegan contoh** yang mewakili: satu biasa, satu paling rumit, satu berisi hasil atau angka. Render sampai jadi video bersuara. **STOP: minta tanggapan gaya, tempo, dan bunyi.**
-5. Buat sisanya, render, gabungkan, tinjau, kirim. Kalau pengguna berkata "lanjutkan sampai selesai", tidak ada STOP lagi di langkah ini.
+2. **Tulis naskah dan papan adegan.** Padatkan, jangan membaca slide apa adanya. Suara tiruan berbahasa Indonesia berjalan sekitar 100-130 kata per menit, jadi 850 kata menjadi 8-9 menit. **STOP: minta persetujuan rancangan: tema, alur, papan adegan, dan durasinya.**
+3. **Draf ringan seluruh video**, sebelum suara dan kosmetik: buat semua adegan dengan tata letak, warna, dan huruf yang benar tetapi gerak sederhana, lalu `node alat/draf.mjs`. Aturannya di [kosmetik.md](kosmetik.md), bagian "Draf dulu, poles kemudian". **STOP: minta tanggapan alur, isi, dan tata letak.**
+4. **Contoh suara:** baca [suara-tiruan.md](suara-tiruan.md). **STOP: pengguna memilih dengan telinganya.** Baru buat semua adegan.
+5. **Diagnosis draf, lalu poles tiga adegan** yang mewakili: satu biasa, satu paling rumit, satu berisi hasil atau angka. Ikuti [kosmetik.md](kosmetik.md), lalu render sampai jadi video bersuara. **STOP: minta tanggapan gaya, tempo, dan bunyi.**
+6. Poles sisanya, render, gabungkan, tinjau, kirim. Kalau pengguna berkata "lanjutkan sampai selesai", tidak ada STOP lagi di langkah ini.
 
 ## Papan adegan
 
@@ -39,7 +40,8 @@ Salin `kerangka-presentasi/` ke folder baru, lalu `npm install` (sekitar 400 MB;
 | `narasi.json` | urutan adegan: `id`, `judul`, `teks`, `babak`; adegan bisu memakai `lama` (detik) |
 | `ucapan.json` | istilah dan nama yang perlu dieja menurut bunyinya |
 | `suara.json` | rekaman contoh dan mesin suara |
-| `src/tema.ts` | warna dan huruf slide |
+| `src/tema.ts` | warna dan huruf slide, serta kosmetik per babak (`SUASANA`) |
+| `src/kosmetik.tsx` | lapisan kosmetik; aturannya di [kosmetik.md](kosmetik.md) |
 | `src/adegan.tsx` | isi adegan, judul babak, sambungan mulus |
 
 Perintah, dijalankan dari folder proyek:
@@ -48,6 +50,7 @@ Perintah, dijalankan dari folder proyek:
 node alat/waktu.mjs                  # lama adegan dan detik tiap kata; tanpa rekaman memakai perkiraan
 npx tsc --noEmit
 node alat/gambar.mjs 2 3:1.5,4       # gambar cek dan satu lembar kontak
+node alat/draf.mjs                   # draf ringan seluruh video + lembar kontak, sebelum suara dan kosmetik
 node alat/suara.mjs 1,2              # suara tiruan + pemeriksaan kata; tanpa argumen = semua
 node alat/render.mjs                 # satu potongan per adegan; bisa dilanjutkan bila terputus
 node alat/render.mjs ulang=2         # setelah ralat gambar di adegan 2
@@ -55,7 +58,7 @@ node alat/gabung.mjs hasil_v1.mp4 hp # suara, warna, dan salinan 720p
 node alat/tinjau.mjs hasil_v1.mp4    # pemeriksaan akhir + lembar kontak
 ```
 
-Render memakai hampir semua CPU. Sebagai patokan, video 9 menit butuh sekitar 40 menit di PC dengan Core i3-10105F. Jalankan di latar belakang, dan jangan bersamaan dengan pembuatan suara.
+Render memakai hampir semua CPU. Sebagai patokan, video 9 menit butuh sekitar 40 menit di PC dengan Core i3-10105F. Draf sekitar 4-5 kali lebih cepat (diukur pada film contoh 21 detik: 27 detik, render penuh 126 detik). Jalankan di latar belakang, dan jangan bersamaan dengan pembuatan suara.
 
 ## Membuat adegan
 

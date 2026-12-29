@@ -1,0 +1,59 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Naskah rekam suara: tiga nada</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#efe6d2;color:#231d17;font:18px/1.55 Georgia,serif}main{max-width:860px;margin:auto;padding:28px 18px 60px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:25px;margin:0}h3{font-size:19px;margin:30px 0 6px}p{margin:8px 0}
+.k{background:#fffaf0;border-radius:10px;padding:20px 20px 24px;margin:22px 0;border-top:7px solid var(--w)}
+.b{display:flex;flex-wrap:wrap;align-items:flex-end;column-gap:.42em;padding:4px 0 10px;border-bottom:1px solid #e2d6bd;min-height:98px}
+.b span{font:600 22px/1.15 Bahnschrift,"Segoe UI",Roboto,sans-serif;padding:2px 5px;border-radius:5px;margin-bottom:calc((var(--n) - 1)*13px)}
+.b .t{font-weight:800;font-size:27px;color:var(--w)}.b .on{background:#ffd93b}.b i{font:italic 15px Georgia,serif;color:#74684f;margin-left:4px;padding-bottom:3px}
+button{font:700 17px Bahnschrift,"Segoe UI",Roboto,sans-serif;background:var(--w,#231d17);color:#fff;border:0;border-radius:8px;padding:12px 18px;margin:12px 0 6px;min-height:46px;cursor:pointer}button:focus-visible{outline:3px solid #231d17;outline-offset:2px}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid #d5c7a9;vertical-align:top}th{font-size:16px}
+ol,ul{padding-left:24px}li{margin:5px 0}
+@media(max-width:520px){.b span{font-size:19px}.b .t{font-size:22px}}
+</style></head><body><main>
+<h1>Naskah rekam suara: tiga nada</h1>
+<p>Kamu tidak perlu paham teori nada. Cukup ikuti letak katanya: <b>kata yang letaknya tinggi dibaca lebih tinggi, yang rendah dibaca lebih rendah</b>. Kata besar berwarna dibaca lebih kuat.</p>
+
+<h3>Pemanasan satu menit</h3>
+<p>Ucapkan tiga hal ini seperti biasa. Nadanya sudah benar dengan sendirinya.</p>
+<ul><li><b>“Satu, dua, tiga.”</b> Di “satu” dan “dua” suaramu naik karena belum selesai. Di “tiga” suaramu turun karena sudah selesai.</li>
+<li><b>“Hah? Serius?”</b> Ujungnya naik. Itu nada bertanya.</li><li><b>“Ya sudahlah.”</b> Ujungnya turun. Itu nada selesai.</li></ul>
+
+<h3>Arti tanda baca</h3>
+<table><tr><th>Tanda</th><th>Yang dilakukan suara</th></tr>
+<tr><td>koma ,</td><td>ujung kata naik sedikit, berhenti sekejap, seperti “satu,” tadi</td></tr>
+<tr><td>titik .</td><td>turun sampai rendah, lalu ambil napas</td></tr>
+<tr><td>tanya ?</td><td>kata terakhir naik, seperti “serius?”</td></tr>
+<tr><td>seru !</td><td>mulai tinggi dan kuat</td></tr>
+<tr><td>titik tiga …</td><td>suara mengecil, diam dulu, biarkan orang penasaran</td></tr></table>
+
+<div id="isi"></div>
+
+<h3>Cara merekam</h3>
+<ol><li>Pakai ruangan sepi. Jarak ke mikrofon sekitar sejengkal dan jangan berubah.</li>
+<li>Tekan tombol contoh nada, dengarkan, lalu <b>matikan suaranya</b> sebelum merekam.</li>
+<li>Buat <b>satu berkas untuk tiap nada</b>, rekam masing-masing dua kali. Satu berkas sekitar 12–18 detik.</li>
+<li>Lebihkan sedikit dari biasanya. Suara tiruan cenderung lebih datar daripada rekamannya.</li>
+<li>Salah baca? Ulangi berkas itu dari awal. Kata yang sedikit berbeda tidak masalah, asal beri tahu saya.</li>
+<li>Simpan sebagai WAV kalau bisa, dengan nama <b>penasaran</b>, <b>tenang</b>, dan <b>tegas</b>. Matikan peredam bising.</li></ol>
+<h3>Cek sendiri</h3><p>Putar ketiganya berurutan. Kalau kamu bisa menebak yang mana penasaran, tenang, dan tegas <b>tanpa mendengarkan kata-katanya</b>, rekamannya sudah bagus.</p>
+</main><script>
+// kata:tinggi (1 rendah sampai 5 tinggi), * = ditekan; | jeda = detik diam sesudah baris
+const N=[
+{j:'1. Penasaran',w:'#2d6a8e',s:'Bayangkan kamu membocorkan rahasia ke satu teman, malam-malam. Suara agak pelan, makin lama makin curiga.',b:[
+['Malam:2 itu,:3',.35],['semuanya:3 terlihat:2 sempurna.:1',.8,'turun, lalu napas'],['Grafiknya:2 naik,:3',.25],['angkanya:3 bagus,:4',.25,'naik lagi'],['semua:3 orang:2 tersenyum.:1',.9],['Tapi:3 *tunggu:4 dulu…:2',1.1,'diam dulu'],['*Kenapa:5 cuma:3 *satu:4 percobaan:3 yang:2 diperlihatkan?:3',.7],['Jangan-jangan,:3',.4],['ada:2 yang:3 *disembunyikan?:5',.3,'ujungnya naik']]},
+{j:'2. Tenang',w:'#66752c',s:'Bayangkan kamu menjelaskan sesuatu ke adik sambil duduk santai. Tersenyum sedikit, tidak terburu-buru.',b:[
+['Begini:3 cara:2 kerjanya.:1',.7],['Bayangkan:3 kamu:2 punya:2 *tiga:4 toples.:1',.7],['Yang:2 pertama:3 *penuh:4 kelereng,:3',.35,'seperti “satu,”'],['yang:2 kedua:3 cuma:3 setengah,:3',.35,'seperti “dua,”'],['dan:2 yang:2 terakhir:3 hampir:2 kosong.:1',.8,'seperti “tiga.”'],['Nah,:4',.4],['kalau:2 kita:2 ambil:3 sambil:2 menutup:3 mata,:3',.35],['ya:2 pasti:3 lebih:2 sering:3 dapat:2 dari:2 toples:2 *pertama.:1',.3]]},
+{j:'3. Tegas',w:'#b0361f',s:'Bayangkan kamu mengumumkan hasil yang mengejutkan ke satu kelas. Dada tegak, suara lebih kuat, lalu mantap di akhir.',b:[
+['*Ternyata,:5',.5],['*bukan:5 itu:3 ceritanya!:2',.8,'mulai tinggi'],['Angkanya:3 benar.:1',.4],['Hitungannya:3 juga:2 benar.:1',.6],['Yang:2 *keliru…:4',.8,'tahan sebentar'],['*kesimpulannya.:1',.7,'rendah dan mantap'],['Jadi,:3',.35],['kalau:2 ada:2 yang:2 bertanya:3 siapa:3 juaranya,:4',.45],['jawabannya:3 cuma:2 *satu.:2',.8],['Kita:2 *belum:3 tahu.:1',.3,'pelan, tuntas']]}];
+let ac,jalan=0;const isi=document.getElementById('isi');
+N.forEach((n,i)=>{const d=document.createElement('section');d.className='k';d.style.setProperty('--w',n.w);d.innerHTML=`<h2>${n.j}</h2><p>${n.s}</p><button>▶ Dengar contoh nada</button>`;
+ n.S=[];n.b.forEach(([t,jd,c])=>{const b=document.createElement('div');b.className='b';t.split(' ').forEach(k=>{const m=k.match(/^(\*?)(.+):(\d)$/),e=document.createElement('span');e.textContent=m[2];e.style.setProperty('--n',m[3]);if(m[1])e.className='t';b.append(e);n.S.push({e,n:+m[3],t:!!m[1],su:(m[2].match(/[aiueo]+/gi)||[1]).length,j:0})});n.S.at(-1).j=jd;if(c){const x=document.createElement('i');x.textContent=c;b.append(x)}d.append(b)});
+ d.querySelector('button').onclick=e=>main(n,e.target);isi.append(d)});
+let henti=()=>{};
+function main(n,tb){const sama=tb.dataset.on;henti();if(sama)return;const id=++jalan;ac=ac||new AudioContext();ac.resume();const o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();o.type='sawtooth';f.type='lowpass';f.frequency.value=650;g.gain.value=0;o.connect(f).connect(g).connect(ac.destination);
+ const hz=k=>125*2**([0,0,2.5,5,8,11][k]/12);let t=ac.currentTime+.1;const T=[];o.frequency.setValueAtTime(hz(n.S[0].n),t);for(const s of n.S){const l=s.su*.15+.06+(s.t?.08:0);o.frequency.linearRampToValueAtTime(hz(s.n),t+l*.45);o.frequency.setValueAtTime(hz(s.n),t+l);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(s.t?.34:.2,t+.05);g.gain.setValueAtTime(s.t?.34:.2,t+l-.05);g.gain.linearRampToValueAtTime(.0001,t+l);T.push([t,t+l,s.e]);t+=l+s.j}
+ o.start();o.stop(t);tb.dataset.on=1;tb.textContent='■ Berhenti';n.lama=t-ac.currentTime;const h=()=>{if(id!==jalan)return;const q=ac.currentTime;T.forEach(([a,b,e])=>e.classList.toggle('on',q>=a&&q<b));if(q<t)requestAnimationFrame(h);else henti()};
+ henti=()=>{jalan++;try{o.stop()}catch{}T.forEach(x=>x[2].classList.remove('on'));delete tb.dataset.on;tb.textContent='▶ Dengar contoh nada';henti=()=>{}};h()}
+if(location.hash==='#uji')document.title='uji '+N.map(n=>{main(n,document.querySelectorAll('button')[N.indexOf(n)]);const l=n.lama;henti();return l.toFixed(1)+'s/'+n.S.length+'kata'}).join(' ');
+</script></body></html>

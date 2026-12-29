@@ -15,15 +15,16 @@ Yang dibagikan di sini adalah **alur kerja dan pengetahuannya**, bukan aplikasi 
 | [Jalur klip](skills/video-animasi-kode/SKILL.md) | Panduan dan contoh kode untuk klip pendek dengan three.js dan kanvas 2D |
 | [Indeks 157 resep](skills/video-animasi-kode/references/resep/indeks.md) | Fungsi, energi, lama, syarat, dan bentrokan tiap gerak atau transisi |
 | [Aturan paduan](skills/video-animasi-kode/references/resep/aturan.md) | Cara memilih dan memadukan beberapa resep dalam satu video |
+| [Sentuhan kosmetik](skills/video-animasi-kode/references/kosmetik.md) | Dari draf ringan ke tampilan akhir: diagnosis, lapisan, takaran, dan kesalahan umum |
 | [Suara tiruan](skills/video-animasi-kode/references/suara-tiruan.md) | Opsional; hanya dengan izin pemilik suaranya |
 
 ## Alurnya
 
-1. Naskah dan papan adegan, lalu berhenti untuk disetujui.
-2. Pilih gerak dan transisi dari indeks, lalu periksa kombinasinya.
-3. Siapkan suara dan aset. Suara dibuat dulu karena menentukan lama adegan.
-4. Buat adegan contoh, lalu berhenti untuk ditanggapi.
-5. Render, gabungkan, dan periksa hasilnya.
+1. Rancang tema, alur, dan papan adegan, termasuk gerak dari indeks, lalu berhenti untuk disetujui.
+2. Buat draf ringan seluruh video, lalu berhenti untuk ditanggapi.
+3. Siapkan suara dan aset.
+4. Diagnosis draf, poles beberapa adegan contoh, lalu berhenti untuk ditanggapi.
+5. Poles sisanya, render, gabungkan, dan periksa hasilnya.
 
 ## Memasang
 

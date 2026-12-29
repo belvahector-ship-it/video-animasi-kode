@@ -1,10 +1,14 @@
 // Susunan film: adegan sesuai urutan narasi.json, kartu judul di awal tiap babak, dan peralihan antarbabak.
 import React from 'react';
-import { AbsoluteFill, Sequence, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, getInputProps, Sequence, useCurrentFrame } from 'remotion';
 import NARASI from '../narasi.json';
 import { ADEGAN, BABAK, SAMBUNG } from './adegan';
 import { E, Konteks, Latar, lerp, seg, waktu } from './dasar';
-import { JUDUL, W } from './tema';
+import { BilahBab, Butiran, Dorong, Panggung, Pendar } from './kosmetik';
+import * as TEMA from './tema';
+const { JUDUL, W } = TEMA;
+/** draf = pratinjau ringan dari alat/draf.mjs: tanpa kosmetik, narasi tertulis di bawah. */
+const DRAF = !!(getInputProps() as { draf?: boolean }).draf, SUASANA = DRAF ? {} : TEMA.SUASANA;
 
 type Naskah = { id: string; judul: string; babak?: string; teks?: string; lama?: number };
 export const DAFTAR = (NARASI as Naskah[]).filter(n => ADEGAN[n.id]);
@@ -31,21 +35,37 @@ const Bungkus: React.FC<{ i: number; children: React.ReactNode }> = ({ i, childr
   else if (l?.kartu) { const j = BABAK[l.babak].masuk, u = f - (b.lama - LAMA[j]); if (u >= 0) g = gaya(j, false, u / LAMA[j]); }
   return <AbsoluteFill style={g}>{children}</AbsoluteFill>;
 };
-const Kartu: React.FC<{ b: string }> = ({ b }) => {
+/** Kosmetik di sekeliling satu adegan. diam = tanpa dorongan kamera, untuk adegan yang menyambung mulus. */
+const Poles: React.FC<{ b: string; mulai?: number; diam?: boolean; children: React.ReactNode }> = ({ b, mulai = 0, diam, children }) => {
+  const s = SUASANA[b]; if (!s) return <>{children}</>;
+  return <><Panggung s={s} mulai={mulai} /><Dorong jauh={diam ? 0 : undefined}><Pendar kuat={s.pendar}>{children}</Pendar></Dorong><Butiran /></>;
+};
+const URUT = [...new Set(BUTIR.map(b => b.babak).filter(Boolean))];
+const Bilah: React.FC = () => {
+  const f = useCurrentFrame(), rentang = URUT.map(b => { const x = BUTIR.filter(q => q.babak === b); return [x[0].mulai, Math.max(...x.map(q => q.mulai + q.lama))]; }), kini = rentang.filter(r => f >= r[0]).length - 1;
+  return URUT.length < 2 || kini < 0 || !SUASANA[URUT[kini]] ? null : <BilahBab jumlah={URUT.length} kini={kini} p={seg(f, rentang[kini][0], rentang[kini][1])} aksen={W.aksen} />;
+};
+const Kartu: React.FC<{ b: string; mulai: number }> = ({ b, mulai }) => {
   const f = useCurrentFrame(), a = LAMA[BABAK[b].masuk] + TAHAN, p = seg(f, a, a + SUSUT, E.inOutCubic);
   return (
     <AbsoluteFill>
-      <AbsoluteFill style={{ opacity: 1 - seg(f, a, a + 7) }}><Latar /></AbsoluteFill>
+      <AbsoluteFill style={{ opacity: 1 - seg(f, a, a + 7) }}>{SUASANA[b] ? <Panggung s={SUASANA[b]} mulai={mulai} /> : <Latar />}</AbsoluteFill>
       <div style={{ position: 'absolute', left: lerp(p, 960, 100), top: lerp(p, 540, 46), transformOrigin: '0 50%', transform: `scale(${lerp(p, 1, 32 / 132)}) translate(${-(1 - p) * 50}%, -50%)`, fontFamily: JUDUL, fontWeight: 600, fontSize: 132, lineHeight: '165px', whiteSpace: 'nowrap', color: p > 0.5 ? W.redup : W.teks }}>{b} · {BABAK[b].judul}</div>
     </AbsoluteFill>
   );
 };
 const label = (b: string) => (b ? `${b} · ${BABAK[b].judul}` : undefined), mulus = (a?: Butir, b?: Butir) => !!a && !!b && SAMBUNG.includes(`${a.id}>${b.id}`);
 /** Satu adegan sendirian, untuk pratinjau dan gambar cek. */
-export const Satu: React.FC<{ id: string; babak: string }> = ({ id, babak }) => { const K = ADEGAN[id]; return <Konteks.Provider value={{ label: label(babak) }}><K /></Konteks.Provider>; };
+export const Satu: React.FC<{ id: string; babak: string }> = ({ id, babak }) => { const K = ADEGAN[id]; return <Poles b={babak}><Konteks.Provider value={{ label: label(babak), poles: !!SUASANA[babak] }}><K /></Konteks.Provider></Poles>; };
+const Catatan: React.FC = () => {
+  const f = useCurrentFrame(), b = BUTIR.filter(q => !q.kartu && f >= q.mulai).at(-1), n = DAFTAR.find(q => q.id === b?.id);
+  return n ? <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, padding: '14px 40px', background: 'rgba(0,0,0,.78)', color: '#fff', fontFamily: 'sans-serif', fontSize: 34, lineHeight: 1.3 }}>DRAF · {n.id} · {n.teks || '(tanpa narasi)'}</div> : null;
+};
 export const Film: React.FC = () => (
   <AbsoluteFill style={{ background: W.latar }}>
     {[false, true].flatMap(kartu => BUTIR.map((b, i) => { if (b.kartu !== kartu) return null; const s = BUTIR[i - 1], l = BUTIR[i + 1], K = ADEGAN[b.id];
-      return <Sequence key={b.id} name={b.id} from={b.mulai} durationInFrames={b.lama}><Bungkus i={i}>{kartu ? <Kartu b={b.babak} /> : <Konteks.Provider value={{ label: label(b.babak), labelMulai: s?.kartu ? SUSUT : 0, tanpaMasuk: mulus(s, b), tanpaKeluar: l?.kartu || mulus(b, l) }}><K /></Konteks.Provider>}</Bungkus></Sequence>; }))}
+      return <Sequence key={b.id} name={b.id} from={b.mulai} durationInFrames={b.lama}><Bungkus i={i}>{kartu ? <Kartu b={b.babak} mulai={b.mulai} /> : <Poles b={b.babak} mulai={b.mulai} diam={mulus(s, b) || mulus(b, l)}><Konteks.Provider value={{ poles: !!SUASANA[b.babak], label: label(b.babak), labelMulai: s?.kartu ? SUSUT : 0, tanpaMasuk: mulus(s, b), tanpaKeluar: l?.kartu || mulus(b, l) }}><K /></Konteks.Provider></Poles>}</Bungkus></Sequence>; }))}
+    <Bilah />
+    {DRAF && <Catatan />}
   </AbsoluteFill>
 );
