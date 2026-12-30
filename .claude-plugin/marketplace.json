@@ -1,14 +1,10 @@
 {
   "name": "video-animasi-kode",
-  "owner": {
-    "name": "belvahector-ship-it"
-  },
+  "owner": { "name": "belvahector-ship-it" },
+  "description": "Alur kerja Claude Code untuk membuat video dan narasi dari kode, oleh belvahector-ship-it.",
   "plugins": [
-    {
-      "name": "video-animasi-kode",
-      "source": "./",
-      "description": "Alur kerja Claude Code untuk membuat video animasi dan video presentasi dari kode."
-    }
-  ],
-  "description": "Alur kerja Claude Code untuk membuat video dari kode, oleh belvahector-ship-it."
+    { "name": "video-animasi-kode", "source": "./", "description": "Pemandu video bernarasi: mengatur video-generate dan voice-generate." },
+    { "name": "video-generate", "source": { "source": "github", "repo": "belvahector-ship-it/video-generate" }, "description": "Gambar: klip pendek dan video presentasi dari kode." },
+    { "name": "voice-generate", "source": { "source": "github", "repo": "belvahector-ship-it/voice-generate" }, "description": "Suara: narasi dari naskah dengan suara pengguna sendiri." }
+  ]
 }
